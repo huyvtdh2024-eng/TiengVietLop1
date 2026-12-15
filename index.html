@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#0284c7" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Tiếng Việt 1" />
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="apple-touch-icon" href="./icon.svg" />
+    <title>Tiếng Việt 1 – Kết nối tri thức với cuộc sống</title>
+    <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+    <!-- BÌA SÁCH GIÁO KHOA TIẾNG VIỆT 1 -->
+    <div id="cover-view" class="cover-overlay">
+        <div class="book-cover-card">
+            <span class="cover-tag">Kết nối tri thức với cuộc sống</span>
+            <h1 class="cover-main-title">TIẾNG VIỆT 1</h1>
+            <p class="cover-sub-title">Trọn Bộ Tập 1 & Tập 2 • 92 Bài Chuẩn Trên Lớp</p>
+            <div class="cover-illustration" aria-hidden="true">👩‍🏫📖</div>
+            <p style="font-size:14px; font-weight:800; color:#475569; margin:0; line-height:1.4;">
+                4 bước mỗi bài như cô giáo dạy trên lớp:<br/>
+                <b>Nhận biết → Ghép tiếng → Đọc từ & câu → Viết bảng con</b>
+            </p>
+            <button onclick="openBook()" class="btn btn-open-book">
+                <span>📖 MỞ SÁCH HỌC BÀI</span>
+                <span>🔊</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- THANH ĐẦU TRANG: MỤC LỤC BÀI HỌC SGK -->
+    <header class="top-bar">
+        <div class="lesson-picker-group">
+            <button onclick="openTocModal()" class="btn btn-toc">
+                <span>📚 Mục lục SGK</span>
+            </button>
+            <button id="btn-prev-lesson" onclick="stepLesson(-1)" class="btn btn-nav-arrow" title="Bài trước">◀</button>
+            <button id="btn-next-lesson" onclick="stepLesson(1)" class="btn btn-nav-arrow" title="Bài tiếp theo">▶</button>
+        </div>
+
+        <div class="current-lesson-banner">
+            <span id="hdr-lesson-code" class="lesson-code-pill">Bài 1</span>
+            <span id="hdr-lesson-title" class="lesson-title-text">A a</span>
+        </div>
+
+        <button onclick="openTocModal()" class="star-counter" title="Số bài đã đạt Sao Chăm Học">
+            <span>⭐</span>
+            <span id="hdr-stars-count">0</span>
+        </button>
+    </header>
+
+    <!-- THANH 4 HOẠT ĐỘNG CHUẨN TIẾT HỌC 35 PHÚT TRÊN LỚP -->
+    <nav class="steps-nav" aria-label="4 hoạt động của tiết học">
+        <button id="stab-1" onclick="goStep(1)" class="btn step-tab active">
+            <span class="step-num">1</span>
+            <span>Nhận biết</span>
+        </button>
+        <button id="stab-2" onclick="goStep(2)" class="btn step-tab">
+            <span class="step-num">2</span>
+            <span>Ghép tiếng</span>
+        </button>
+        <button id="stab-3" onclick="goStep(3)" class="btn step-tab">
+            <span class="step-num">3</span>
+            <span>Đọc từ & câu</span>
+        </button>
+        <button id="stab-4" onclick="goStep(4)" class="btn step-tab">
+            <span class="step-num">4</span>
+            <span>Viết & Bài tập</span>
+        </button>
+    </nav>
+
+    <!-- TRANG SÁCH TƯƠNG TÁC -->
+    <main class="book-page">
+
+        <div style="display:flex; flex-direction:column; gap:14px;">
+            <!-- Lời cô giáo dẫn dắt ngắn gọn -->
+            <div class="teacher-strip">
+                <div class="teacher-avatar" aria-hidden="true">👩‍🏫</div>
+                <div id="teacher-guide" class="teacher-text">
+                    Con quan sát tranh, nghe câu nhận biết và chạm vào thẻ chữ màu đỏ để phát âm theo cô nhé!
+                </div>
+            </div>
+
+            <!-- ==================== HOẠT ĐỘNG 1: NHẬN BIẾT ==================== -->
+            <section id="step-view-1" style="display:flex; flex-direction:column; gap:14px;">
+                <div class="recog-scene-card">
+                    <div id="recog-emoji" class="recog-illustration">🎶</div>
+                    <div class="recog-sentence-box">
+                        <div id="recog-html" class="recog-sentence"></div>
+                        <button onclick="speakRecognitionSentence()" class="btn" style="background:#0284c7; color:#fff; border-bottom:3px solid #0369a1; padding:8px 16px; border-radius:12px; font-size:14px;">
+                            🔊 Nghe cô đọc câu nhận biết
+                        </button>
+                    </div>
+                </div>
+
+                <div id="rule-banner-step1" class="rule-banner hidden"></div>
+
+                <div>
+                    <div style="text-align:center; font-size:13px; font-weight:700; color:#64748b; margin-bottom:8px;">
+                        👆 CHẠM VÀO THẺ CHỮ ĐỂ NGHE PHÁT ÂM (CHỮ IN HOA • CHỮ IN THƯỜNG • CHỮ VIẾT Ô LY)
+                    </div>
+                    <div id="new-units-container" class="new-units-grid"></div>
+                </div>
+            </section>
+
+            <!-- ==================== HOẠT ĐỘNG 2: MÔ HÌNH GHÉP TIẾNG & BẢNG CÀI CHỮ ==================== -->
+            <section id="step-view-2" class="step2-layout hidden">
+                <!-- Trái: Mô hình cấu tạo tiếng chuẩn SGK -->
+                <div class="sgk-model-card">
+                    <div>
+                        <div style="font-size:12px; font-weight:900; color:#64748b; margin-bottom:6px;">
+                            📌 TIẾNG MẪU TRONG BÀI SGK:
+                        </div>
+                        <div id="model-samples-bar" class="sample-chips-bar"></div>
+                    </div>
+
+                    <!-- Sơ đồ Tách - Ghép Tiếng 2 tầng chuẩn SGK -->
+                    <div class="sgk-diagram">
+                        <div class="sgk-diagram-top">
+                            <div id="cell-onset" class="sgk-cell sgk-cell-onset" onclick="speakModelPart('c')" style="cursor:pointer;">
+                                <span class="sgk-cell-header">Âm đầu</span>
+                                <span id="model-c" class="sgk-cell-val" style="color:#0284c7;">b</span>
+                            </div>
+                            <div id="cell-rhyme" class="sgk-cell" onclick="speakModelPart('v')" style="cursor:pointer;">
+                                <span class="sgk-cell-header">Vần & Thanh</span>
+                                <span id="model-v" class="sgk-cell-val" style="color:#dc2626;">a</span>
+                                <span id="model-t" class="sgk-tone-badge">Huyền ( ˋ )</span>
+                            </div>
+                        </div>
+                        <div id="cell-whole" class="sgk-diagram-bottom">
+                            <div id="model-whole" class="sgk-whole-word">bà</div>
+                        </div>
+                    </div>
+
+                    <!-- Nhịp chỉ bảng của cô giáo -->
+                    <div id="cadence-strip" class="cadence-strip"></div>
+
+                    <div class="model-actions">
+                        <button onclick="playModelSpelling()" class="btn btn-phonics">
+                            <span>👆 Đánh vần</span>
+                        </button>
+                        <button onclick="playModelSmooth()" class="btn btn-smooth-read">
+                            <span>📖 Đọc trơn</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Phải: Hộp chữ cái & Bảng cài thực hành (Chỉ hiện âm & dấu đã học tới bài này) -->
+                <div class="letter-tray-card">
+                    <div style="font-size:14px; font-weight:900; color:#0369a1;">
+                        🧰 Bảng cài thẻ chữ (Các âm & dấu con đã học)
+                    </div>
+
+                    <div id="spelling-rule-alert" class="rule-fix-alert hidden">
+                        <div id="rule-alert-title" style="font-size:14px; font-weight:900; color:#be123c;"></div>
+                        <div id="rule-alert-msg" style="font-size:13.5px; font-weight:800; color:#881337;"></div>
+                        <button onclick="fixTraySpellingRule()" class="btn" style="background:#15803d; color:#fff; padding:8px 14px; border-radius:10px; font-size:13.5px; align-self:flex-start;">
+                            ✨ Đổi sang chữ đúng chính tả
+                        </button>
+                    </div>
+
+                    <div>
+                        <div class="tray-group-title">1. Chọn thẻ Âm đầu:</div>
+                        <div id="tray-c" class="tray-tiles"></div>
+                    </div>
+
+                    <div>
+                        <div class="tray-group-title">2. Chọn thẻ Nguyên âm / Vần:</div>
+                        <div id="tray-v" class="tray-tiles"></div>
+                    </div>
+
+                    <div>
+                        <div class="tray-group-title">3. Chọn thẻ Dấu thanh đã học:</div>
+                        <div id="tray-t" class="tray-tiles"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== HOẠT ĐỘNG 3: ĐỌC TỪ NGỮ & CÂU ỨNG DỤNG ==================== -->
+            <section id="step-view-3" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+                <div>
+                    <div style="font-size:13px; font-weight:900; color:#64748b; margin-bottom:8px;">
+                        🖼️ TỪ NGỮ ỨNG DỤNG TRONG BÀI (ÂM MỚI TÔ ĐỎ CHUẨN SGK):
+                    </div>
+                    <div id="words-grid" class="words-grid"></div>
+                </div>
+
+                <div class="sentence-reading-box">
+                    <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+                        <span style="font-size:13.5px; font-weight:900; color:#92400e;">
+                            📖 CÂU LUYỆN ĐỌC (Chạm từng tiếng để đánh vần • Bấm loa để nghe đọc trơn):
+                        </span>
+                        <button onclick="readFullSentences()" class="btn" style="background:#f59e0b; color:#451a03; border-bottom:3px solid #b45309; padding:7px 14px; border-radius:12px; font-size:14px; font-weight:900;">
+                            🔊 Đọc trơn cả câu
+                        </button>
+                    </div>
+                    <div id="sentence-tokens" class="sentence-tokens-row"></div>
+                </div>
+            </section>
+
+            <!-- ==================== HOẠT ĐỘNG 4: VIẾT BẢNG CON Ô LY & BÀI TẬP ==================== -->
+            <section id="step-view-4" class="step4-layout hidden">
+                <!-- Trái: Bảng con kẻ 5 ô ly chuẩn Tiểu học -->
+                <div class="chalkboard-card">
+                    <div class="chalkboard-toolbar">
+                        <div id="writing-samples-tabs" style="display:flex; gap:6px; flex-wrap:wrap;"></div>
+                        <div style="display:flex; gap:6px;">
+                            <button onclick="animateChalkDemo()" class="btn" style="background:#fde047; color:#451a03; padding:5px 11px; border-radius:10px; font-size:13px;">
+                                ▶️ Xem viết mẫu
+                            </button>
+                            <button onclick="clearChalkboard()" class="btn" style="background:#fef2f2; color:#dc2626; padding:5px 11px; border-radius:10px; font-size:13px;">
+                                🧽 Xóa bảng
+                            </button>
+                        </div>
+                    </div>
+                    <div class="chalkboard-surface">
+                        <canvas id="chalk-canvas" class="chalk-canvas"></canvas>
+                    </div>
+                    <div id="writing-guide-text" class="chalk-guide-text"></div>
+                </div>
+
+                <!-- Phải: Bài tập củng cố chuẩn Vở bài tập Tiếng Việt 1 -->
+                <div class="exercise-card">
+                    <div style="display:flex; align-items:center; justify-content:space-between;">
+                        <span style="font-size:14px; font-weight:900; color:#0369a1;">🎯 Bài tập củng cố cuối tiết</span>
+                        <div id="ex-dots" class="ex-progress-dots"></div>
+                    </div>
+
+                    <div id="ex-body" style="display:flex; flex-direction:column; gap:12px;">
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            <div id="ex-emoji" style="font-size:44px;" class="hidden"></div>
+                            <div style="flex:1;">
+                                <div id="ex-prompt" style="font-size:16px; font-weight:900; color:#1e293b; margin-bottom:6px;"></div>
+                                <button id="ex-replay-btn" onclick="replayExerciseAudio()" class="btn" style="background:#0284c7; color:#fff; padding:6px 12px; border-radius:10px; font-size:13px;">
+                                    🔊 Nghe cô đọc câu hỏi
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="ex-options" class="ex-options-grid"></div>
+                        <div id="ex-feedback" style="min-height:22px; font-size:14.5px; font-weight:900;"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- THANH ĐIỀU HƯỚNG BƯỚC HỌC -->
+        <footer class="page-footer-nav">
+            <button id="btn-footer-prev" onclick="prevActivity()" class="btn btn-prev-step">
+                ◀ Quay lại
+            </button>
+            <button id="btn-footer-next" onclick="nextActivity()" class="btn btn-next-step">
+                Sang phần 2: Ghép tiếng ▶
+            </button>
+        </footer>
+    </main>
+
+    <!-- MODAL MỤC LỤC SÁCH GIÁO KHOA -->
+    <div id="toc-modal" class="modal-overlay hidden" onclick="if(event.target===this) closeTocModal()">
+        <div class="toc-modal">
+            <div class="toc-header">
+                <div>
+                    <div style="font-size:18px; font-weight:700; color:#0369a1;">📚 Mục lục SGK Tiếng Việt 1 (Tập 1 & Tập 2)</div>
+                    <div style="font-size:12.5px; color:#64748b;">Bộ Kết nối tri thức với cuộc sống • Chọn phần học hoặc tìm nhanh bài/vần</div>
+                </div>
+                <button onclick="closeTocModal()" class="btn" style="background:#f1f5f9; padding:8px 14px; border-radius:12px; font-size:15px;">✕ Đóng</button>
+            </div>
+            <div class="toc-filter-bar">
+                <div id="toc-section-tabs" class="toc-section-tabs"></div>
+                <input id="toc-search-input" type="search" class="toc-search-input" placeholder="🔍 Tìm nhanh bài học, âm chữ hoặc vần (ví dụ: Bài 46, uyên, gh, cầu vồng)..." oninput="onTocSearch(this.value)" />
+            </div>
+            <div id="toc-body" class="toc-body"></div>
+        </div>
+    </div>
+
+    <script src="./data/phonetics.js"></script>
+    <script src="./data/lessons_tap1_am.js"></script>
+    <script src="./data/lessons_tap1_van.js"></script>
+    <script src="./data/lessons_tap2.js"></script>
+    <script src="./data/curriculum.js"></script>
+    <script src="./js/handwriting.js"></script>
+    <script src="./js/audio.js"></script>
+    <script src="./js/app.js"></script>
+</body>
+</html>

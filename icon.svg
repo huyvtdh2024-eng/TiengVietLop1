@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <!-- Tai gấu -->
+  <circle cx="148" cy="156" r="58" fill="#92400e"/>
+  <circle cx="148" cy="156" r="32" fill="#fde68a"/>
+  <circle cx="364" cy="156" r="58" fill="#92400e"/>
+  <circle cx="364" cy="156" r="32" fill="#fde68a"/>
+  <!-- Mặt gấu -->
+  <circle cx="256" cy="272" r="148" fill="#b45309"/>
+  <!-- Má hồng -->
+  <ellipse cx="168" cy="296" rx="26" ry="16" fill="#fda4af" opacity="0.8"/>
+  <ellipse cx="344" cy="296" rx="26" ry="16" fill="#fda4af" opacity="0.8"/>
+  <!-- Mõm gấu -->
+  <ellipse cx="256" cy="306" rx="68" ry="52" fill="#fef3c7"/>
+  <!-- Mắt -->
+  <circle cx="196" cy="246" r="18" fill="#1e293b"/>
+  <circle cx="202" cy="240" r="6" fill="#ffffff"/>
+  <circle cx="316" cy="246" r="18" fill="#1e293b"/>
+  <circle cx="322" cy="240" r="6" fill="#ffffff"/>
+  <!-- Mũi & Miệng -->
+  <ellipse cx="256" cy="288" rx="22" ry="15" fill="#451a03"/>
+  <path d="M236 314 Q256 334 276 314" stroke="#451a03" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <!-- Sách Tiếng Việt -->
+  <rect x="156" y="396" width="200" height="68" rx="16" fill="#fbbf24" stroke="#ffffff" stroke-width="8"/>
+  <text x="256" y="442" font-family="Arial, sans-serif" font-size="38" font-weight="900" fill="#78350f" text-anchor="middle">A B C</text>
+</svg>

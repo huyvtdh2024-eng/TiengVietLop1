@@ -1,0 +1,1035 @@
+@import url('https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap');
+
+:root {
+    --paper: #fdfbf4;
+    --card-bg: #ffffff;
+    --sgk-red: #dc2626;
+    --sgk-red-soft: #fef2f2;
+    --sgk-blue: #0284c7;
+    --sgk-blue-soft: #e0f2fe;
+    --sgk-green: #15803d;
+    --sgk-green-soft: #dcfce7;
+    --sgk-amber: #f59e0b;
+    --sgk-amber-soft: #fef3c7;
+    --chalkboard: #14532d;
+    --chalkboard-frame: #92400e;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+}
+
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100dvh;
+    overscroll-behavior: none;
+    touch-action: manipulation;
+    font-family: 'Andika', 'Comic Sans MS', sans-serif;
+    background: var(--paper);
+    color: var(--text-main);
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    padding: max(env(safe-area-inset-top), 6px) max(env(safe-area-inset-right), 10px) max(env(safe-area-inset-bottom), 6px) max(env(safe-area-inset-left), 10px);
+    gap: 8px;
+    overflow: hidden;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.hl {
+    color: var(--sgk-red);
+    font-weight: 900;
+}
+
+.btn {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: transform 0.08s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn:active:not(:disabled) {
+    transform: translateY(2px);
+}
+
+/* MÀN HÌNH BÌA SÁCH GIÁO KHOA */
+.cover-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    background: linear-gradient(170deg, #0ea5e9 0%, #0284c7 55%, #0369a1 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+    color: #ffffff;
+}
+
+.book-cover-card {
+    background: #ffffff;
+    color: var(--text-main);
+    border-radius: 28px;
+    border: 6px solid #fde047;
+    padding: 24px 22px;
+    max-width: 420px;
+    width: 100%;
+    box-shadow: 0 22px 45px rgba(0, 0, 0, 0.25);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.cover-tag {
+    background: #fef2f2;
+    color: var(--sgk-red);
+    border: 2px solid #fecaca;
+    font-size: 12px;
+    font-weight: 900;
+    padding: 4px 12px;
+    border-radius: 999px;
+    text-transform: uppercase;
+}
+
+.cover-main-title {
+    font-size: clamp(1.8rem, 6vw, 2.4rem);
+    font-weight: 900;
+    color: #0369a1;
+    margin: 4px 0 0 0;
+    line-height: 1.15;
+}
+
+.cover-sub-title {
+    font-size: 16px;
+    font-weight: 900;
+    color: var(--sgk-red);
+    margin: 0;
+}
+
+.cover-illustration {
+    font-size: 64px;
+    background: #f0f9ff;
+    width: 110px;
+    height: 110px;
+    border-radius: 26px;
+    border: 3px solid #bae6fd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 6px 0;
+}
+
+.btn-open-book {
+    background: #f59e0b;
+    color: #451a03;
+    border-bottom: 5px solid #b45309;
+    font-size: 20px;
+    font-weight: 900;
+    padding: 14px 28px;
+    border-radius: 18px;
+    width: 100%;
+    margin-top: 6px;
+}
+
+/* THANH ĐẦU TRANG SÁCH */
+.top-bar {
+    background: #ffffff;
+    border: 2px solid #e2e8f0;
+    border-bottom: 4px solid #cbd5e1;
+    border-radius: 18px;
+    padding: 7px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+}
+
+.lesson-picker-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-toc {
+    background: var(--sgk-blue);
+    color: #ffffff;
+    border-bottom: 3px solid #0369a1;
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 900;
+}
+
+.btn-nav-arrow {
+    background: #f1f5f9;
+    color: #334155;
+    border: 2px solid #cbd5e1;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    font-size: 15px;
+}
+
+.current-lesson-banner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.lesson-code-pill {
+    background: var(--sgk-red);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 900;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+.lesson-title-text {
+    font-size: clamp(1rem, 2.8vw, 1.25rem);
+    font-weight: 900;
+    color: #0f172a;
+}
+
+.star-counter {
+    background: var(--sgk-amber-soft);
+    border: 2px solid #fbbf24;
+    color: #92400e;
+    font-weight: 900;
+    font-size: 14px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+/* THANH 4 HOẠT ĐỘNG CHUẨN TIẾT HỌC LỚP 1 */
+.steps-nav {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    flex-shrink: 0;
+    max-width: 980px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.step-tab {
+    background: #ffffff;
+    border: 2px solid #e2e8f0;
+    border-bottom-width: 4px;
+    border-radius: 14px;
+    padding: 7px 6px;
+    color: #475569;
+    font-size: clamp(12px, 2.4vw, 14px);
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.step-num {
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    color: #334155;
+    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.step-tab.active {
+    background: #eff6ff;
+    border-color: var(--sgk-blue);
+    color: #0369a1;
+}
+
+.step-tab.active .step-num {
+    background: var(--sgk-blue);
+    color: #ffffff;
+}
+
+/* TRANG SÁCH CHÍNH */
+.book-page {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: #ffffff;
+    border: 3px solid #e2e8f0;
+    border-radius: 22px;
+    padding: 14px;
+    max-width: 980px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+}
+
+/* LỜI CÔ GIÁO HƯỚNG DẪN NGẮN GỌN */
+.teacher-strip {
+    background: #f0f9ff;
+    border: 2px solid #bae6fd;
+    border-radius: 16px;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.teacher-avatar {
+    font-size: 28px;
+    background: #ffffff;
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    border: 2px solid #7dd3fc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.teacher-text {
+    flex: 1;
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #0c4a6e;
+    line-height: 1.35;
+}
+
+/* ==================== HOẠT ĐỘNG 1: NHẬN BIẾT ==================== */
+.recog-scene-card {
+    background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+    border: 3px solid #fde68a;
+    border-radius: 20px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    text-align: center;
+}
+
+.recog-illustration {
+    font-size: 64px;
+    background: #ffffff;
+    padding: 12px 20px;
+    border-radius: 22px;
+    border: 3px solid #fcd34d;
+    box-shadow: 0 6px 14px rgba(245, 158, 11, 0.12);
+}
+
+.recog-sentence-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.recog-sentence {
+    font-size: clamp(1.45rem, 4.2vw, 2.05rem);
+    font-weight: 800;
+    color: #1e293b;
+    line-height: 1.35;
+}
+
+.new-units-grid {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.unit-flashcard {
+    background: #ffffff;
+    border: 4px solid #fecaca;
+    border-bottom-width: 7px;
+    border-radius: 22px;
+    padding: 14px 24px;
+    min-width: 170px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.unit-flashcard:hover, .unit-flashcard.speaking {
+    border-color: var(--sgk-red);
+    background: var(--sgk-red-soft);
+    transform: scale(1.04);
+}
+
+.unit-letters {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 16px;
+    font-size: clamp(3rem, 8vw, 4.2rem);
+    font-weight: 900;
+    color: var(--sgk-red);
+    line-height: 1.1;
+}
+
+.unit-label {
+    margin-top: 6px;
+    font-size: 14px;
+    font-weight: 900;
+    color: #475569;
+}
+
+.rule-banner {
+    background: #fff1f2;
+    border: 2px solid #fda4af;
+    color: #9f1239;
+    padding: 10px 14px;
+    border-radius: 14px;
+    font-size: 14.5px;
+    font-weight: 900;
+    text-align: center;
+}
+
+/* ==================== HOẠT ĐỘNG 2: MÔ HÌNH TÁCH - GHÉP TIẾNG & BẢNG CÀI CHỮ ==================== */
+.step2-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+}
+
+@media (min-width: 820px) {
+    .step2-layout {
+        grid-template-columns: 1fr 1.1fr;
+        align-items: start;
+    }
+}
+
+/* Khung Mô hình cấu tạo tiếng chuẩn SGK Kết nối tri thức */
+.sgk-model-card {
+    background: #f8fafc;
+    border: 3px solid #cbd5e1;
+    border-radius: 22px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sample-chips-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.sample-chip {
+    background: #ffffff;
+    border: 2px solid #cbd5e1;
+    border-bottom-width: 4px;
+    border-radius: 12px;
+    padding: 6px 14px;
+    font-size: 18px;
+    font-weight: 900;
+    color: #1e293b;
+    cursor: pointer;
+}
+
+.sample-chip.active {
+    background: #fef2f2;
+    border-color: var(--sgk-red);
+    color: var(--sgk-red);
+}
+
+.sgk-diagram {
+    background: #ffffff;
+    border: 3px solid #94a3b8;
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.sgk-diagram-top {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 3px solid #94a3b8;
+}
+
+.sgk-cell {
+    padding: 10px;
+    text-align: center;
+    min-height: 86px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: background-color 0.15s ease;
+}
+
+.sgk-cell-onset {
+    border-right: 3px solid #94a3b8;
+}
+
+.sgk-cell-header {
+    font-size: 11px;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: #64748b;
+    margin-bottom: 2px;
+}
+
+.sgk-cell-val {
+    font-size: clamp(2.5rem, 7vw, 3.4rem);
+    font-weight: 900;
+    line-height: 1.05;
+}
+
+.sgk-tone-badge {
+    font-size: 13px;
+    font-weight: 900;
+    color: var(--sgk-green);
+    background: var(--sgk-green-soft);
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-top: 4px;
+}
+
+.sgk-diagram-bottom {
+    padding: 12px;
+    text-align: center;
+    background: #fffdf7;
+    transition: background-color 0.15s ease;
+}
+
+.sgk-whole-word {
+    font-size: clamp(3.2rem, 9vw, 4.4rem);
+    font-weight: 900;
+    color: var(--sgk-red);
+    line-height: 1.1;
+}
+
+.sgk-whole-word.invalid {
+    color: #94a3b8;
+    text-decoration: wavy underline #e11d48 3px;
+}
+
+/* Hiệu ứng que chỉ bảng cô giáo đang đọc tới ô nào */
+.pointer-active {
+    background: #fef08a !important;
+    box-shadow: inset 0 0 0 3px #f59e0b;
+}
+
+.cadence-strip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    min-height: 30px;
+}
+
+.cadence-beat {
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    color: #334155;
+    font-size: 14px;
+    font-weight: 900;
+    transition: all 0.14s ease;
+}
+
+.cadence-beat.active {
+    background: #f59e0b;
+    color: #ffffff;
+    transform: scale(1.12);
+}
+
+.model-actions {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 8px;
+}
+
+.btn-phonics {
+    background: #f59e0b;
+    color: #451a03;
+    border-bottom: 4px solid #b45309;
+    font-size: 17px;
+    font-weight: 900;
+    padding: 12px;
+    border-radius: 14px;
+}
+
+.btn-smooth-read {
+    background: var(--sgk-blue);
+    color: #ffffff;
+    border-bottom: 4px solid #0369a1;
+    font-size: 17px;
+    font-weight: 900;
+    padding: 12px;
+    border-radius: 14px;
+}
+
+/* Bảng Cài Thẻ Chữ Học Sinh Lớp 1 */
+.letter-tray-card {
+    background: #ffffff;
+    border: 3px solid #bae6fd;
+    border-radius: 22px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.tray-group-title {
+    font-size: 12.5px;
+    font-weight: 900;
+    color: #475569;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.tray-tiles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.letter-tile {
+    min-width: 48px;
+    height: 48px;
+    padding: 0 12px;
+    border-radius: 13px;
+    font-size: 22px;
+    font-weight: 900;
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-bottom-width: 4px;
+    cursor: pointer;
+}
+
+.tile-c { color: var(--sgk-blue); }
+.tile-c.selected { background: var(--sgk-blue); color: #ffffff; border-color: #0369a1; }
+
+.tile-v { color: var(--sgk-red); }
+.tile-v.selected { background: var(--sgk-red); color: #ffffff; border-color: #991b1b; }
+
+.tile-t { color: var(--sgk-green); font-size: 16px; }
+.tile-t.selected { background: var(--sgk-green); color: #ffffff; border-color: #166534; }
+
+.rule-fix-alert {
+    background: #fff1f2;
+    border: 2px solid #fda4af;
+    border-radius: 14px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* ==================== HOẠT ĐỘNG 3: ĐỌC TỪ NGỮ & CÂU ỨNG DỤNG ==================== */
+.words-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 12px;
+}
+
+.sgk-word-card {
+    background: #ffffff;
+    border: 3px solid #e2e8f0;
+    border-bottom-width: 5px;
+    border-radius: 20px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+}
+
+.sgk-word-emoji {
+    font-size: 46px;
+    background: #f8fafc;
+    width: 74px;
+    height: 74px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sgk-word-text {
+    font-size: clamp(1.75rem, 4.5vw, 2.2rem);
+    font-weight: 900;
+    color: #0f172a;
+    line-height: 1.15;
+}
+
+.sgk-word-btns {
+    display: flex;
+    gap: 6px;
+    width: 100%;
+}
+
+.btn-mini {
+    flex: 1;
+    padding: 7px 8px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 900;
+}
+
+.sentence-reading-box {
+    background: #fffbeb;
+    border: 3px solid #fcd34d;
+    border-radius: 20px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sentence-tokens-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 0;
+}
+
+.sentence-token {
+    font-size: clamp(1.6rem, 4.5vw, 2.2rem);
+    font-weight: 900;
+    color: #1e293b;
+    background: #ffffff;
+    border: 2px solid #fde68a;
+    border-bottom-width: 4px;
+    padding: 4px 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+}
+
+.sentence-token:hover, .sentence-token.active-token {
+    background: #fef08a;
+    border-color: #f59e0b;
+    color: var(--sgk-red);
+    transform: translateY(-2px);
+}
+
+/* ==================== HOẠT ĐỘNG 4: TẬP VIẾT BẢNG CON Ô LY & BÀI TẬP ==================== */
+.step4-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+}
+
+@media (min-width: 840px) {
+    .step4-layout {
+        grid-template-columns: 1.05fr 0.95fr;
+        align-items: start;
+    }
+}
+
+.chalkboard-card {
+    background: var(--chalkboard-frame);
+    border-radius: 22px;
+    padding: 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.chalkboard-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.chalk-sample-btn {
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+    padding: 5px 12px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 900;
+}
+
+.chalk-sample-btn.active {
+    background: #fde047;
+    color: #451a03;
+}
+
+.chalkboard-surface {
+    background-color: var(--chalkboard);
+    border-radius: 14px;
+    position: relative;
+    width: 100%;
+    height: 256px;
+    overflow: hidden;
+    touch-action: none;
+}
+
+.chalk-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: crosshair;
+}
+
+.chalk-guide-text {
+    color: #fef3c7;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 2px 4px;
+}
+
+/* Bài tập củng cố chuẩn Vở bài tập Tiếng Việt 1 */
+.exercise-card {
+    background: #f8fafc;
+    border: 3px solid #cbd5e1;
+    border-radius: 22px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ex-progress-dots {
+    display: flex;
+    gap: 6px;
+}
+
+.ex-dot {
+    width: 26px;
+    height: 10px;
+    border-radius: 999px;
+    background: #cbd5e1;
+}
+
+.ex-dot.done { background: #16a34a; }
+.ex-dot.current { background: var(--sgk-blue); }
+
+.ex-options-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.ex-opt-btn {
+    background: #ffffff;
+    border: 3px solid #cbd5e1;
+    border-bottom-width: 5px;
+    border-radius: 16px;
+    padding: 14px 10px;
+    font-size: clamp(1.4rem, 4vw, 1.9rem);
+    font-weight: 900;
+    color: #1e293b;
+}
+
+.ex-opt-btn.correct {
+    background: #dcfce7;
+    border-color: #16a34a;
+    color: #15803d;
+}
+
+.ex-opt-btn.wrong {
+    background: #ffe4e6;
+    border-color: #e11d48;
+    color: #be123c;
+}
+
+/* THANH ĐIỀU HƯỚNG CUỐI TRANG */
+.page-footer-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 8px;
+    border-top: 2px dashed #e2e8f0;
+}
+
+.btn-prev-step {
+    background: #f1f5f9;
+    color: #475569;
+    padding: 10px 16px;
+    border-radius: 14px;
+    font-size: 14px;
+}
+
+.btn-next-step {
+    background: var(--sgk-green);
+    color: #ffffff;
+    border-bottom: 4px solid #166534;
+    padding: 10px 20px;
+    border-radius: 14px;
+    font-size: 15px;
+    margin-left: auto;
+}
+
+/* MODAL MỤC LỤC SGK TRỰC QUAN */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 110;
+    background: rgba(15, 23, 42, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+}
+
+.toc-modal {
+    background: var(--paper);
+    border: 4px solid #bae6fd;
+    border-radius: 24px;
+    max-width: 820px;
+    width: 100%;
+    max-height: 88dvh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.toc-header {
+    background: #ffffff;
+    padding: 12px 16px;
+    border-bottom: 2px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.toc-filter-bar {
+    background: #f8fafc;
+    padding: 10px 16px;
+    border-bottom: 2px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.toc-section-tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.toc-sec-btn {
+    background: #ffffff;
+    border: 2px solid #cbd5e1;
+    color: #475569;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+}
+
+.toc-sec-btn.active {
+    background: var(--sgk-blue);
+    border-color: #0369a1;
+    color: #ffffff;
+}
+
+.toc-search-input {
+    width: 100%;
+    padding: 8px 12px;
+    border-radius: 12px;
+    border: 2px solid #cbd5e1;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    user-select: text;
+    -webkit-user-select: text;
+}
+
+.toc-search-input:focus {
+    border-color: var(--sgk-blue);
+}
+
+.toc-body {
+    padding: 14px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.toc-week-title {
+    font-size: 14px;
+    font-weight: 900;
+    color: #0369a1;
+    margin: 0 0 8px 0;
+    text-transform: uppercase;
+}
+
+.toc-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+}
+
+.toc-lesson-card {
+    background: #ffffff;
+    border: 3px solid #e2e8f0;
+    border-bottom-width: 5px;
+    border-radius: 18px;
+    padding: 10px;
+    text-align: center;
+    cursor: pointer;
+    position: relative;
+}
+
+.toc-lesson-card.current {
+    border-color: var(--sgk-blue);
+    background: #f0f9ff;
+}
+
+.toc-card-code {
+    font-size: 11.5px;
+    font-weight: 900;
+    color: #64748b;
+}
+
+.toc-card-big {
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--sgk-red);
+    margin: 4px 0;
+}
+
+.toc-card-star {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    font-size: 16px;
+}

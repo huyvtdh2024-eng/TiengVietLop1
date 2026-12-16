@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tiengviet1-kntt-full-v5';
+const CACHE_NAME = 'tiengviet1-kntt-full-v7';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -10,6 +10,7 @@ const PRECACHE_ASSETS = [
   './data/lessons_tap1_van.js',
   './data/lessons_tap2.js',
   './data/curriculum.js',
+  './data/orthography_drills.js',
   './js/handwriting.js',
   './js/audio.js',
   './js/app.js'

@@ -201,34 +201,34 @@
     addRhyme('oong', 1, ['o', 'ong', 'oong']);
 
     // 10. Nhóm nguyên âm đôi iê / yê (Bài 62, 63, 64) - Dấu đặt trên ê (toneIdx = 1)
-    addRhyme('iêc', 1, ['iê', 'cờ', 'iếc']);
-    addRhyme('iên', 1, ['iê', 'nờ', 'iên']);
-    addRhyme('iêp', 1, ['iê', 'pờ', 'iếp']);
-    addRhyme('iêng', 1, ['iê', 'ngờ', 'iêng']);
-    addRhyme('iêm', 1, ['iê', 'mờ', 'iêm']);
-    addRhyme('yên', 1, ['yê', 'nờ', 'yên']);
-    addRhyme('iêt', 1, ['iê', 'tờ', 'iết']);
-    addRhyme('iêu', 1, ['iê', 'u', 'iêu']);
-    addRhyme('yêu', 1, ['yê', 'u', 'yêu']);
-    addRhyme('yêt', 1, ['yê', 'tờ', 'yết']);
+    addRhyme('iêc', 1, ['i ê', 'cờ', 'iếc']);
+    addRhyme('iên', 1, ['i ê', 'nờ', 'iên']);
+    addRhyme('iêp', 1, ['i ê', 'pờ', 'iếp']);
+    addRhyme('iêng', 1, ['i ê', 'ngờ', 'iêng']);
+    addRhyme('iêm', 1, ['i ê', 'mờ', 'iêm']);
+    addRhyme('yên', 1, ['i ê', 'nờ', 'yên']);
+    addRhyme('iêt', 1, ['i ê', 'tờ', 'iết']);
+    addRhyme('iêu', 1, ['i ê', 'u', 'iêu']);
+    addRhyme('yêu', 1, ['i ê', 'u', 'yêu']);
+    addRhyme('yêt', 1, ['i ê', 'tờ', 'yết']);
 
     // 11. Nhóm nguyên âm đôi uô (Bài 66, 67, 68) - Dấu đặt trên ô (toneIdx = 1)
-    addRhyme('uôi', 1, ['uô', 'i', 'uôi']);
-    addRhyme('uôm', 1, ['uô', 'mờ', 'uôm']);
-    addRhyme('uôc', 1, ['uô', 'cờ', 'uốc']);
-    addRhyme('uôt', 1, ['uô', 'tờ', 'uốt']);
-    addRhyme('uôn', 1, ['uô', 'nờ', 'uôn']);
-    addRhyme('uông', 1, ['uô', 'ngờ', 'uông']);
+    addRhyme('uôi', 1, ['u ô', 'i', 'uôi']);
+    addRhyme('uôm', 1, ['u ô', 'mờ', 'uôm']);
+    addRhyme('uôc', 1, ['u ô', 'cờ', 'uốc']);
+    addRhyme('uôt', 1, ['u ô', 'tờ', 'uốt']);
+    addRhyme('uôn', 1, ['u ô', 'nờ', 'uôn']);
+    addRhyme('uông', 1, ['u ô', 'ngờ', 'uông']);
 
     // 12. Nhóm nguyên âm đôi ươ (Bài 69, 71, 72, 73) - Dấu đặt trên ơ (toneIdx = 1)
-    addRhyme('ươi', 1, ['ươ', 'i', 'ươi']);
-    addRhyme('ươu', 1, ['ươ', 'u', 'ươu']);
-    addRhyme('ươc', 1, ['ươ', 'cờ', 'ước']);
-    addRhyme('ươt', 1, ['ươ', 'tờ', 'ướt']);
-    addRhyme('ươm', 1, ['ươ', 'mờ', 'ươm']);
-    addRhyme('ươp', 1, ['ươ', 'pờ', 'ướp']);
-    addRhyme('ươn', 1, ['ươ', 'nờ', 'ươn']);
-    addRhyme('ương', 1, ['ươ', 'ngờ', 'ương']);
+    addRhyme('ươi', 1, ['ư ơ', 'i', 'ươi']);
+    addRhyme('ươu', 1, ['ư ơ', 'u', 'ươu']);
+    addRhyme('ươc', 1, ['ư ơ', 'cờ', 'ước']);
+    addRhyme('ươt', 1, ['ư ơ', 'tờ', 'ướt']);
+    addRhyme('ươm', 1, ['ư ơ', 'mờ', 'ươm']);
+    addRhyme('ươp', 1, ['ư ơ', 'pờ', 'ướp']);
+    addRhyme('ươn', 1, ['ư ơ', 'nờ', 'ươn']);
+    addRhyme('ương', 1, ['ư ơ', 'ngờ', 'ương']);
 
     // 13. Nhóm âm đệm o- / u- trong Tập 1 (Bài 74, 76, 77, 78, 79) - Chuẩn đặt dấu âm chính NXB Giáo dục
     addRhyme('oa', 1, ['o', 'a', 'oa']);

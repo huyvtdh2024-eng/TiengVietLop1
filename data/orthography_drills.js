@@ -86,7 +86,7 @@ window.TV1_ORTHO_DRILLS = [
             { word: 'gà gô', blank: '...à gô', emoji: '🐔', options: ['g', 'gh'], answer: 'g', tip: 'Trước a, ô dùng chữ g đơn.' },
             { word: 'củ nghệ', blank: 'củ ...ệ', emoji: '🫚', options: ['ngh', 'ng'], answer: 'ngh', tip: 'Trước ê bắt buộc dùng ngh (ngờ ghép 3 chữ).' },
             { word: 'bắp ngô', blank: 'bắp ...ô', emoji: '🌽', options: ['ng', 'ngh'], answer: 'ng', tip: 'Trước ô dùng chữ ng đơn.' },
-            { word: 'đọc truyện', blank: 'nghe ...ể chuyện', emoji: '📖', options: ['k', 'c'], answer: 'k', tip: 'Trước ê trong tiếng "kể" dùng chữ k.' },
+            { word: 'nghe kể chuyện', blank: 'nghe ...ể chuyện', emoji: '📖', options: ['k', 'c'], answer: 'k', tip: 'Trước ê trong tiếng "kể" dùng chữ k.' },
             { word: 'bé ngoan', blank: 'bé ...oan', emoji: '👧', options: ['ng', 'ngh'], answer: 'ng', tip: 'Trước vần oan (bắt đầu bằng o) dùng ng đơn.' }
         ]
     }

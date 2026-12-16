@@ -39,6 +39,9 @@
             <button onclick="openTocModal()" class="btn btn-toc">
                 <span>📚 Mục lục SGK</span>
             </button>
+            <button onclick="openOrthoModal()" class="btn btn-ortho" title="Luyện chính tả miền Bắc: L/N, S/X, CH/TR, D/GI/R, K/GH/NGH">
+                <span>🎯 Chính tả</span>
+            </button>
             <button id="btn-prev-lesson" onclick="stepLesson(-1)" class="btn btn-nav-arrow" title="Bài trước">◀</button>
             <button id="btn-next-lesson" onclick="stepLesson(1)" class="btn btn-nav-arrow" title="Bài tiếp theo">▶</button>
         </div>
@@ -195,11 +198,17 @@
                         <span style="font-size:13.5px; font-weight:900; color:#92400e;">
                             📖 CÂU LUYỆN ĐỌC (Chạm từng tiếng để đánh vần • Bấm loa để nghe đọc trơn):
                         </span>
-                        <button onclick="readFullSentences()" class="btn" style="background:#f59e0b; color:#451a03; border-bottom:3px solid #b45309; padding:7px 14px; border-radius:12px; font-size:14px; font-weight:900;">
-                            🔊 Đọc trơn cả câu
-                        </button>
+                        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                            <button onclick="readFullSentences()" class="btn" style="background:#f59e0b; color:#451a03; border-bottom:3px solid #b45309; padding:7px 14px; border-radius:12px; font-size:14px; font-weight:900;">
+                                🔊 Đọc trơn cả câu
+                            </button>
+                            <button id="btn-mic-read" onclick="startMicPractice()" class="btn btn-mic">
+                                🎤 Bé đọc thử
+                            </button>
+                        </div>
                     </div>
                     <div id="sentence-tokens" class="sentence-tokens-row"></div>
+                    <div id="mic-feedback" class="mic-feedback hidden"></div>
                 </div>
             </section>
 
@@ -278,11 +287,30 @@
         </div>
     </div>
 
+    <!-- MODAL CHUYÊN ĐỀ LUYỆN CHÍNH TẢ MIỀN BẮC -->
+    <div id="ortho-modal" class="modal-overlay hidden" onclick="if(event.target===this) closeOrthoModal()">
+        <div class="toc-modal">
+            <div class="toc-header">
+                <div>
+                    <div style="font-size:18px; font-weight:700; color:#0369a1;">🎯 Chuyên đề Luyện chính tả miền Bắc</div>
+                    <div style="font-size:12.5px; color:#64748b;">Nghe cô đọc và chọn đúng chữ cái: L/N • S/X • CH/TR • D/GI/R • C/K, G/GH, NG/NGH</div>
+                </div>
+                <button onclick="closeOrthoModal()" class="btn" style="background:#f1f5f9; padding:8px 14px; border-radius:12px; font-size:15px;">✕ Đóng</button>
+            </div>
+            <div class="toc-filter-bar">
+                <div id="ortho-drill-tabs" class="toc-section-tabs"></div>
+            </div>
+            <div id="ortho-body" class="toc-body"></div>
+        </div>
+    </div>
+
     <script src="./data/phonetics.js"></script>
     <script src="./data/lessons_tap1_am.js"></script>
     <script src="./data/lessons_tap1_van.js"></script>
     <script src="./data/lessons_tap2.js"></script>
     <script src="./data/curriculum.js"></script>
+    <script src="./data/orthography_drills.js"></script>
+    <script src="./audio/manifest.js" onerror="this.remove()"></script>
     <script src="./js/handwriting.js"></script>
     <script src="./js/audio.js"></script>
     <script src="./js/app.js"></script>

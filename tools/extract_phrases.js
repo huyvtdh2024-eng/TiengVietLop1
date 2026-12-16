@@ -28,10 +28,44 @@ const DRILLS = sandbox.window.TV1_ORTHO_DRILLS;
 
 function normalizeSingleVi(text) {
     const clean = (text || '').trim();
-    if (['a', 'e', 'i', 'o', 'u', 'y'].includes(clean.toLowerCase())) {
-        return `âm ${clean.toLowerCase()}`;
+    if (!clean) return '';
+    const lower = clean.toLowerCase();
+
+    const singleVowelMap = { a: 'âm a', e: 'âm e', i: 'âm i', o: 'âm o', u: 'âm u', y: 'âm i' };
+    if (singleVowelMap[lower]) return singleVowelMap[lower];
+
+    const consonantMap = {
+        b: 'âm bờ', c: 'âm cờ', d: 'âm dờ', đ: 'âm đờ',
+        g: 'âm gờ', gh: 'âm gờ ghép', gi: 'âm di', di: 'âm di',
+        h: 'âm hờ', k: 'âm ca', kh: 'âm khờ', l: 'âm lờ',
+        m: 'âm mờ', n: 'âm nờ', ng: 'âm ngờ', ngh: 'âm ngờ ghép',
+        nh: 'âm nhờ', p: 'âm pờ', ph: 'âm phờ', q: 'âm quờ',
+        qu: 'âm quờ', r: 'âm rờ', s: 'âm sờ', t: 'âm tờ',
+        th: 'âm thờ', tr: 'âm trờ', v: 'âm vờ', x: 'âm xờ'
+    };
+    if (consonantMap[lower]) return consonantMap[lower];
+
+    if (D.VOWELS[lower] && D.VOWELS[lower].isRhyme) {
+        return `vần ${D.VOWELS[lower].ttsSound}`;
     }
     return clean;
+}
+
+function prepareCadencePhrase(beatTexts) {
+    if (beatTexts.length === 1) return normalizeSingleVi(beatTexts[0]);
+    const spoken = beatTexts.map(t => (t || '').trim());
+    const joined = spoken.join(', ');
+    const hasViDiacritic = /[àáảãạăằắẳẵặâầấẩẫậđèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵ]/i.test(joined);
+    if (!hasViDiacritic) {
+        const lastIdx = spoken.length - 1;
+        const lastLower = spoken[lastIdx].toLowerCase();
+        if (D.VOWELS[lastLower] && D.VOWELS[lastLower].isRhyme) {
+            spoken[lastIdx] = `vần ${D.VOWELS[lastLower].ttsSound}`;
+        } else {
+            spoken[0] = normalizeSingleVi(spoken[0]);
+        }
+    }
+    return spoken.join(', ');
 }
 
 function buildSpellingBeats(cChar, vChar, toneId) {
@@ -81,7 +115,7 @@ function phraseForMultiWordSpelling(phraseText) {
         }
     });
     if (syllables.length > 1) all.push(phraseText.trim());
-    return all.length === 1 ? normalizeSingleVi(all[0]) : all.join(', ');
+    return prepareCadencePhrase(all);
 }
 
 const phrases = new Set();
@@ -100,7 +134,7 @@ Object.values(D.VOWELS).forEach(v => {
     addPhrase(v.ttsSound);
     addPhrase(v.letterName);
     if (v.isRhyme && v.spellParts) {
-        addPhrase(v.spellParts.join(', '));
+        phrases.add(prepareCadencePhrase(v.spellParts));
     }
 });
 Object.values(D.TONES).forEach(t => {
@@ -116,7 +150,7 @@ D.LESSONS.forEach(L => {
     // Tiếng mẫu ở Mô hình SGK (cả đánh vần lẫn đọc trơn)
     L.modelExamples.forEach(ex => {
         const beats = buildSpellingBeats(ex.c, ex.v, ex.t);
-        addPhrase(beats.length === 1 ? beats[0] : beats.join(', '));
+        phrases.add(prepareCadencePhrase(beats));
         addPhrase(sandbox.window.combineSyllable(ex.c, ex.v, ex.t));
     });
 
@@ -124,7 +158,7 @@ D.LESSONS.forEach(L => {
     L.words.forEach(w => {
         addPhrase(w.text);
         if (!w.teacherReadOnly) {
-            addPhrase(phraseForMultiWordSpelling(w.text));
+            phrases.add(phraseForMultiWordSpelling(w.text));
         }
     });
 
@@ -136,7 +170,7 @@ D.LESSONS.forEach(L => {
             const dec = sandbox.window.decomposeWordForSpelling(tok);
             if (dec) {
                 const beats = buildSpellingBeats(dec.c, dec.v, dec.t);
-                addPhrase(beats.length === 1 ? beats[0] : beats.join(', '));
+                phrases.add(prepareCadencePhrase(beats));
             } else {
                 addPhrase(tok);
             }
@@ -156,11 +190,17 @@ D.LESSONS.forEach(L => {
             addPhrase(`Đúng rồi, ${q.target}`);
         } else {
             addPhrase(q.speakPrompt || q.prompt);
-            if (q.answer) addPhrase(`Đúng rồi, ${q.answer.replace(/^[^\p{L}\p{N}]+/u, '')}`);
+            if (q.answer) {
+                const cleanAns = q.answer.replace(/^[^\p{L}\p{N}]+/u, '').trim();
+                addPhrase(`Đúng rồi, ${normalizeSingleVi(cleanAns)}`);
+            }
         }
         if (q.type === 'find_sound') {
             const right = q.options.find(o => o.correct);
-            if (right) addPhrase(`Đúng rồi, ${right.label.replace(/^[^\p{L}\p{N}]+/u, '')}`);
+            if (right) {
+                const cleanLbl = right.label.replace(/^[^\p{L}\p{N}]+/u, '').trim();
+                addPhrase(`Đúng rồi, ${normalizeSingleVi(cleanLbl)}`);
+            }
         }
     });
 });

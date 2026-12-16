@@ -682,6 +682,11 @@
         // Câu luyện đọc (tách từng tiếng để trẻ chạm vào đánh vần được ngay)
         const tokensRow = document.getElementById('sentence-tokens');
         tokensRow.innerHTML = '';
+        const micFb = document.getElementById('mic-feedback');
+        if (micFb) {
+            micFb.classList.add('hidden');
+            micFb.textContent = '';
+        }
         const fullText = lesson.sentences.join(' ');
         const rawTokens = fullText.split(/\s+/).filter(Boolean);
 
@@ -1086,7 +1091,11 @@
             feedback.style.color = '#15803d';
             feedback.textContent = '👏 Đúng rồi! Cô khen con rất giỏi!';
             window.teacherAudio.playChime();
-            window.teacherAudio.speak(`Đúng rồi, ${correctLabel.replace(/^[^\p{L}\p{N}]+/u, '')}`, { rate: 0.9 });
+            const cleanLabel = correctLabel.replace(/^[^\p{L}\p{N}]+/u, '').trim();
+            const spokenLabel = window.teacherAudio._normalizeSingleVi
+                ? window.teacherAudio._normalizeSingleVi(cleanLabel)
+                : cleanLabel;
+            window.teacherAudio.speak(`Đúng rồi, ${spokenLabel}`, { rate: 0.9 });
             setTimeout(() => {
                 state.quizIdx++;
                 renderExercise();
@@ -1116,6 +1125,236 @@
         } else {
             window.teacherAudio.speak(q.prompt, { rate: 0.88 });
         }
+    };
+
+    // ==================== GIAI ĐOẠN 2A: LUYỆN ĐỌC QUA MICRO ====================
+    let activeRec = null;
+    function normalizeForMicCompare(str) {
+        return (str || '').toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
+    }
+
+    window.startMicPractice = function () {
+        const btn = document.getElementById('btn-mic-read');
+        const fb = document.getElementById('mic-feedback');
+        const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+        if (!SpeechRec) {
+            fb.classList.remove('hidden');
+            fb.style.color = '#b45309';
+            fb.textContent = '🎤 Trình duyệt này chưa hỗ trợ Micro (hãy dùng Chrome hoặc Edge trên máy tính/Android).';
+            return;
+        }
+
+        if (activeRec) {
+            try { activeRec.stop(); } catch (_) {}
+            return;
+        }
+
+        window.teacherAudio.stop();
+        document.querySelectorAll('.sentence-token').forEach(el => {
+            el.classList.remove('mic-ok', 'mic-miss', 'active-token');
+        });
+
+        const rec = new SpeechRec();
+        activeRec = rec;
+        rec.lang = 'vi-VN';
+        rec.interimResults = false;
+        rec.maxAlternatives = 2;
+
+        btn.classList.add('listening');
+        btn.textContent = '🔴 Đang nghe bé...';
+        fb.classList.remove('hidden');
+        fb.style.color = '#0369a1';
+        fb.textContent = '👂 Cô đang lắng nghe... Con hãy đọc to và rõ cả câu nhé!';
+
+        let gotResult = false;
+
+        rec.onresult = event => {
+            gotResult = true;
+            const spokenRaw = Array.from(event.results[0] || []).map(alt => alt.transcript).join(' ');
+            const spokenWords = new Set(normalizeForMicCompare(spokenRaw).split(' ').filter(Boolean));
+            const tokens = Array.from(document.querySelectorAll('.sentence-token'));
+            let hitCount = 0;
+
+            tokens.forEach(el => {
+                const cleanTok = normalizeForMicCompare(el.textContent);
+                if (!cleanTok) return;
+                if (spokenWords.has(cleanTok)) {
+                    el.classList.add('mic-ok');
+                    hitCount++;
+                } else {
+                    el.classList.add('mic-miss');
+                }
+            });
+
+            const ratio = tokens.length ? hitCount / tokens.length : 0;
+            if (ratio >= 0.85) {
+                fb.style.color = '#15803d';
+                fb.textContent = `🌟 Tuyệt vời! Cô nghe rõ ${hitCount}/${tokens.length} tiếng!`;
+                window.teacherAudio.playChime();
+                window.teacherAudio.speak('Con đọc rất rõ ràng và chính xác!', { rate: 0.9 });
+            } else if (ratio >= 0.5) {
+                fb.style.color = '#15803d';
+                fb.textContent = `👏 Tốt lắm (${hitCount}/${tokens.length} tiếng). Con đọc lại các chữ màu cam nhé!`;
+                window.teacherAudio.speak('Gần đúng rồi, con chú ý đọc lại các chữ màu cam nhé!', { rate: 0.9 });
+            } else {
+                fb.style.color = '#b45309';
+                fb.textContent = `💬 Cô nghe được: "${spokenRaw}". Con bấm nút mic và đọc to rõ lại nhé!`;
+                window.teacherAudio.speak('Cô chưa nghe rõ, con bấm nút mic và đọc to lại nhé!', { rate: 0.9 });
+            }
+        };
+
+        rec.onerror = () => {
+            fb.style.color = '#be123c';
+            fb.textContent = '⚠️ Chưa mở được Micro. Con kiểm tra quyền Micro trên trình duyệt rồi thử lại nhé!';
+        };
+
+        rec.onend = () => {
+            activeRec = null;
+            btn.classList.remove('listening');
+            btn.textContent = '🎤 Bé đọc thử';
+            if (!gotResult && fb.textContent.includes('Cô đang lắng nghe')) {
+                fb.style.color = '#b45309';
+                fb.textContent = '🎤 Cô chưa nghe thấy tiếng. Con bấm nút mic và đọc to lại nhé!';
+                window.teacherAudio.speak('Cô chưa nghe rõ, con bấm nút mic và đọc to lại nhé!', { rate: 0.9 });
+            }
+        };
+
+        try {
+            rec.start();
+        } catch (_) {
+            activeRec = null;
+            btn.classList.remove('listening');
+            btn.textContent = '🎤 Bé đọc thử';
+        }
+    };
+
+    // ==================== GIAI ĐOẠN 2B: CHUYÊN ĐỀ LUYỆN CHÍNH TẢ MIỀN BẮC ====================
+    const orthoState = {
+        drillIdx: 0,
+        qIdx: 0,
+        score: 0,
+        solved: false
+    };
+
+    window.openOrthoModal = function () {
+        const drills = window.TV1_ORTHO_DRILLS || [];
+        if (!drills.length) return;
+        document.getElementById('ortho-modal').classList.remove('hidden');
+        renderOrthoTabs();
+        renderOrthoBody();
+        window.speakOrthoWord();
+    };
+
+    window.closeOrthoModal = function () {
+        window.teacherAudio.stop();
+        document.getElementById('ortho-modal').classList.add('hidden');
+    };
+
+    window.selectOrthoDrill = function (idx) {
+        orthoState.drillIdx = idx;
+        orthoState.qIdx = 0;
+        orthoState.score = 0;
+        orthoState.solved = false;
+        renderOrthoTabs();
+        renderOrthoBody();
+        window.speakOrthoWord();
+    };
+
+    function renderOrthoTabs() {
+        const drills = window.TV1_ORTHO_DRILLS || [];
+        const tabs = document.getElementById('ortho-drill-tabs');
+        tabs.innerHTML = '';
+        drills.forEach((dr, idx) => {
+            const btn = document.createElement('button');
+            btn.className = 'btn toc-sec-btn' + (idx === orthoState.drillIdx ? ' active' : '');
+            btn.textContent = `${dr.icon} ${dr.badge}`;
+            btn.onclick = () => window.selectOrthoDrill(idx);
+            tabs.appendChild(btn);
+        });
+    }
+
+    function renderOrthoBody() {
+        const drills = window.TV1_ORTHO_DRILLS || [];
+        const dr = drills[orthoState.drillIdx];
+        const body = document.getElementById('ortho-body');
+        if (!dr) return;
+
+        if (orthoState.qIdx >= dr.questions.length) {
+            body.innerHTML = `
+                <div class="ortho-card">
+                    <div style="font-size:48px;">🏆</div>
+                    <div style="font-size:20px; font-weight:900; color:#15803d;">
+                        Hoàn thành chuyên đề ${dr.title}!
+                    </div>
+                    <div style="font-size:15px; font-weight:800; color:#475569;">
+                        Con làm đúng ${orthoState.score}/${dr.questions.length} câu ngay lần đầu.
+                    </div>
+                    <button onclick="selectOrthoDrill(${orthoState.drillIdx})" class="btn" style="background:#0284c7; color:#fff; padding:10px 18px; border-radius:14px; font-size:15px;">
+                        🔄 Luyện lại chuyên đề này
+                    </button>
+                </div>
+            `;
+            return;
+        }
+
+        const q = dr.questions[orthoState.qIdx];
+        orthoState.solved = false;
+        body.innerHTML = `
+            <div style="font-size:13.5px; font-weight:800; color:#475569; margin-bottom:10px;">
+                ${dr.icon} <b>${dr.title}</b> — ${dr.desc} (Câu ${orthoState.qIdx + 1}/${dr.questions.length})
+            </div>
+            <div class="ortho-card">
+                <div style="font-size:52px; line-height:1;">${q.emoji}</div>
+                <div class="ortho-blank-word" id="ortho-blank-word">${q.blank}</div>
+                <button onclick="speakOrthoWord()" class="btn" style="background:#0284c7; color:#fff; border-bottom:3px solid #0369a1; padding:8px 16px; border-radius:12px; font-size:14px;">
+                    🔊 Nghe cô đọc từ
+                </button>
+                <div class="ortho-options-row" id="ortho-options-row"></div>
+                <div id="ortho-feedback" style="min-height:24px; font-size:14px; font-weight:900;"></div>
+            </div>
+        `;
+
+        const row = document.getElementById('ortho-options-row');
+        let firstTry = true;
+        q.options.forEach(opt => {
+            const btn = document.createElement('button');
+            btn.className = 'btn ortho-opt-btn';
+            btn.textContent = opt;
+            btn.onclick = () => {
+                if (orthoState.solved) return;
+                const fb = document.getElementById('ortho-feedback');
+                if (opt === q.answer) {
+                    orthoState.solved = true;
+                    if (firstTry) orthoState.score++;
+                    btn.classList.add('correct');
+                    document.getElementById('ortho-blank-word').textContent = q.word;
+                    fb.style.color = '#15803d';
+                    fb.textContent = `👏 Đúng rồi! ${q.tip}`;
+                    window.teacherAudio.playChime();
+                    window.teacherAudio.speak(`Đúng rồi, ${q.word}`, { rate: 0.9 });
+                    setTimeout(() => {
+                        orthoState.qIdx++;
+                        renderOrthoBody();
+                        window.speakOrthoWord();
+                    }, 1600);
+                } else {
+                    firstTry = false;
+                    btn.classList.add('wrong');
+                    fb.style.color = '#be123c';
+                    fb.textContent = '💡 Chưa đúng rồi, con nghe lại và chọn chữ khác nhé!';
+                    window.teacherAudio.playSoftRemind();
+                }
+            };
+            row.appendChild(btn);
+        });
+    }
+
+    window.speakOrthoWord = function () {
+        const drills = window.TV1_ORTHO_DRILLS || [];
+        const dr = drills[orthoState.drillIdx];
+        const q = dr && dr.questions[orthoState.qIdx];
+        if (q) window.teacherAudio.speak(q.word, { rate: 0.85 });
     };
 
     // ==================== KHỞI ĐỘNG & PWA ====================
